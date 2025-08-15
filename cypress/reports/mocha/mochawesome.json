@@ -1,0 +1,290 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 9,
+    "passes": 1,
+    "pending": 0,
+    "failures": 8,
+    "start": "2025-08-15T14:22:40.617Z",
+    "end": "2025-08-15T14:23:07.135Z",
+    "duration": 26518,
+    "testsRegistered": 9,
+    "passPercent": 11.11111111111111,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "f3951c33-7a72-4308-b66e-a748cd98cbe3",
+      "title": "",
+      "fullFile": "cypress\\e2e\\exemplo\\exemplo.cy.js",
+      "file": "cypress\\e2e\\exemplo\\exemplo.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0fddeabd-615f-4b6a-805c-58004508a82d",
+          "title": "Exemplo de Teste",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve passar na verificação geral de acessibilidade",
+              "fullTitle": "Exemplo de Teste Deve passar na verificação geral de acessibilidade",
+              "timedOut": null,
+              "duration": 1636,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Executa a verificação de acessibilidade em toda a página\ncy.checkA11y();",
+              "err": {
+                "message": "AssertionError: 3 accessibility violations were detected: expected 3 to equal 0",
+                "estack": "AssertionError: 3 accessibility violations were detected: expected 3 to equal 0\n    at Context.eval (webpack://pipelines-ci-cd/./node_modules/cypress-axe/dist/index.js:100:0)\n    at getRet (https://example.cypress.io/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://example.cypress.io/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://example.cypress.io/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://example.cypress.io/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://example.cypress.io/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://example.cypress.io/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "ad6eac7b-ac09-484a-b5c5-82da590fbe1b",
+              "parentUUID": "0fddeabd-615f-4b6a-805c-58004508a82d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve ter texto alternativo nas imagens",
+              "fullTitle": "Exemplo de Teste Deve ter texto alternativo nas imagens",
+              "timedOut": null,
+              "duration": 4449,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Verifica se todas as imagens têm texto alternativo\ncy.get('img').each($img => {\n  cy.wrap($img).should('have.attr', 'alt');\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `img`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `img`, but never found it.\n    at Context.eval (webpack://pipelines-ci-cd/./cypress/e2e/exemplo/exemplo.cy.js:20:7)",
+                "diff": null
+              },
+              "uuid": "ec56dce1-5eb4-43a9-953d-925de2413581",
+              "parentUUID": "0fddeabd-615f-4b6a-805c-58004508a82d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve ser possível navegar usando o teclado",
+              "fullTitle": "Exemplo de Teste Deve ser possível navegar usando o teclado",
+              "timedOut": null,
+              "duration": 473,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Verifica se é possível navegar pelos elementos interativos usando Tab\ncy.get('body').type('{tab}');\ncy.focused().should('exist').type('{tab}');\ncy.focused().should('exist');",
+              "err": {
+                "message": "CypressError: `{tab}` isn't a supported character sequence.\n\nhttps://on.cypress.io/type",
+                "estack": "CypressError: `{tab}` isn't a supported character sequence.\n\nhttps://on.cypress.io/type\n    at onNoMatchingSpecialChars (https://example.cypress.io/__cypress/runner/cypress_runner.js:117179:74)\n    at <unknown> (https://example.cypress.io/__cypress/runner/cypress_runner.js:117598:5)\n    at arrayMap (https://example.cypress.io/__cypress/runner/cypress_runner.js:18631:23)\n    at Function.map (https://example.cypress.io/__cypress/runner/cypress_runner.js:27600:14)\n    at Keyboard.type (https://example.cypress.io/__cypress/runner/cypress_runner.js:117985:73)\n    at type (https://example.cypress.io/__cypress/runner/cypress_runner.js:117030:23)\n    at handleFocused (https://example.cypress.io/__cypress/runner/cypress_runner.js:117200:16)\n    at Context.type (https://example.cypress.io/__cypress/runner/cypress_runner.js:117276:12)\n    at wrapped (https://example.cypress.io/__cypress/runner/cypress_runner.js:141671:19)\n    at <unknown> (https://example.cypress.io/__cypress/runner/cypress_runner.js:147616:15)\n    at tryCatcher (https://example.cypress.io/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://example.cypress.io/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://example.cypress.io/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromiseCtx (https://example.cypress.io/__cypress/runner/cypress_runner.js:1583:10)\n    at _drainQueueStep (https://example.cypress.io/__cypress/runner/cypress_runner.js:2381:12)\n    at _drainQueue (https://example.cypress.io/__cypress/runner/cypress_runner.js:2370:9)\n    at Async._drainQueues (https://example.cypress.io/__cypress/runner/cypress_runner.js:2386:5)\n    at Async.drainQueues (https://example.cypress.io/__cypress/runner/cypress_runner.js:2256:14)",
+                "diff": null
+              },
+              "uuid": "308421e9-d431-42aa-a6fc-bd3e08eeae23",
+              "parentUUID": "0fddeabd-615f-4b6a-805c-58004508a82d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve ter cabeçalhos em ordem lógica",
+              "fullTitle": "Exemplo de Teste Deve ter cabeçalhos em ordem lógica",
+              "timedOut": null,
+              "duration": 314,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Verifica se os cabeçalhos seguem uma hierarquia correta\ncy.checkA11y('h1, h2, h3, h4, h5, h6', {\n  runOnly: ['empty-heading', 'heading-order']\n});",
+              "err": {},
+              "uuid": "acae7052-801f-47b3-a8d9-b83e546f0e12",
+              "parentUUID": "0fddeabd-615f-4b6a-805c-58004508a82d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve ter contraste de cores adequado",
+              "fullTitle": "Exemplo de Teste Deve ter contraste de cores adequado",
+              "timedOut": null,
+              "duration": 619,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Verifica se o contraste de cores está adequado para leitura\ncy.checkA11y(null, {\n  runOnly: ['color-contrast']\n});",
+              "err": {
+                "message": "AssertionError: 1 accessibility violation was detected: expected 1 to equal 0",
+                "estack": "AssertionError: 1 accessibility violation was detected: expected 1 to equal 0\n    at Context.eval (webpack://pipelines-ci-cd/./node_modules/cypress-axe/dist/index.js:100:0)\n    at getRet (https://example.cypress.io/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://example.cypress.io/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://example.cypress.io/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://example.cypress.io/__cypress/runner/cypress_runner.js:121077:66)\n    at Context.then (https://example.cypress.io/__cypress/runner/cypress_runner.js:121328:21)\n    at wrapped (https://example.cypress.io/__cypress/runner/cypress_runner.js:141671:19)",
+                "diff": null
+              },
+              "uuid": "a8fb3e38-c84a-44d4-80e4-7bac3b099e97",
+              "parentUUID": "0fddeabd-615f-4b6a-805c-58004508a82d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve ter formulários acessíveis",
+              "fullTitle": "Exemplo de Teste Deve ter formulários acessíveis",
+              "timedOut": null,
+              "duration": 4909,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Navega até a página de exemplo com formulário\ncy.visit('https://example.cypress.io/commands/actions');\n// Verifica se os campos do formulário têm labels associados\ncy.get('input, select, textarea').each($el => {\n  cy.wrap($el).should('have.attr', 'id');\n  const id = $el.attr('id');\n  cy.get(`label[for=\"${id}\"]`).should('exist');\n});\n// Verifica se os campos obrigatórios estão marcados\ncy.get('[required]').each($el => {\n  cy.wrap($el).should('have.attr', 'aria-required', 'true');\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<textarea.form-control.action-disabled>' to have attribute 'id'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<textarea.form-control.action-disabled>' to have attribute 'id'\n    at Context.eval (webpack://pipelines-ci-cd/./cypress/e2e/exemplo/exemplo.cy.js:53:19)\n    at Context.callback (https://example.cypress.io/__cypress/runner/cypress_runner.js:121301:26)\n    at getRet (https://example.cypress.io/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://example.cypress.io/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://example.cypress.io/__cypress/runner/cypress_runner.js:4285:29)\n    at thenFn (https://example.cypress.io/__cypress/runner/cypress_runner.js:121077:66)\n    at yieldItem (https://example.cypress.io/__cypress/runner/cypress_runner.js:121309:16)\n    at tryCatcher (https://example.cypress.io/__cypress/runner/cypress_runner.js:1777:23)\n    at Object.gotValue (https://example.cypress.io/__cypress/runner/cypress_runner.js:6446:18)",
+                "diff": null
+              },
+              "uuid": "3aeb80de-5a4f-4a3a-ba8f-1500cc0cd1d2",
+              "parentUUID": "0fddeabd-615f-4b6a-805c-58004508a82d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve ter landmarks e regiões bem definidas",
+              "fullTitle": "Exemplo de Teste Deve ter landmarks e regiões bem definidas",
+              "timedOut": null,
+              "duration": 4437,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Verifica se a página tem as principais landmarks\ncy.get('header').should('exist');\ncy.get('main').should('exist');\ncy.get('nav').should('exist');\ncy.get('footer').should('exist');\n// Verifica se as landmarks têm roles apropriados\ncy.get('header').should('have.attr', 'role', 'banner');\ncy.get('nav').should('have.attr', 'role', 'navigation');\ncy.get('main').should('have.attr', 'role', 'main');\ncy.get('footer').should('have.attr', 'role', 'contentinfo');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `header`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `header`, but never found it.\n    at Context.eval (webpack://pipelines-ci-cd/./cypress/e2e/exemplo/exemplo.cy.js:66:21)",
+                "diff": null
+              },
+              "uuid": "935db6d0-3a35-476c-8f85-d56066b0c7fd",
+              "parentUUID": "0fddeabd-615f-4b6a-805c-58004508a82d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve ter links acessíveis",
+              "fullTitle": "Exemplo de Teste Deve ter links acessíveis",
+              "timedOut": null,
+              "duration": 4647,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Verifica se os links têm texto descritivo\ncy.get('a').each($link => {\n  // Verifica se o link tem texto ou aria-label\n  cy.wrap($link).then($el => {\n    expect($el.text().trim() !== '' || $el.attr('aria-label') !== undefined || $el.find('img[alt]').length > 0).to.be.true;\n  });\n});\n// Verifica se links que abrem em nova janela têm aviso\ncy.get('a[target=\"_blank\"]').each($link => {\n  cy.wrap($link).should('have.attr', 'aria-label').and('include', 'abre em nova janela');\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<a>' to have attribute 'aria-label'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<a>' to have attribute 'aria-label'\n    at Context.eval (webpack://pipelines-ci-cd/./cypress/e2e/exemplo/exemplo.cy.js:93:21)\n    at Context.callback (https://example.cypress.io/__cypress/runner/cypress_runner.js:121301:26)\n    at getRet (https://example.cypress.io/__cypress/runner/cypress_runner.js:121066:20)\n    at tryCatcher (https://example.cypress.io/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://example.cypress.io/__cypress/runner/cypress_runner.js:4285:29)\n    at thenFn (https://example.cypress.io/__cypress/runner/cypress_runner.js:121077:66)\n    at yieldItem (https://example.cypress.io/__cypress/runner/cypress_runner.js:121309:16)\n    at tryCatcher (https://example.cypress.io/__cypress/runner/cypress_runner.js:1777:23)\n    at Object.gotValue (https://example.cypress.io/__cypress/runner/cypress_runner.js:6446:18)",
+                "diff": null
+              },
+              "uuid": "acdaff6f-db24-4dc0-95b7-5d50be8dd57a",
+              "parentUUID": "0fddeabd-615f-4b6a-805c-58004508a82d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve ter skip links para navegação",
+              "fullTitle": "Exemplo de Teste Deve ter skip links para navegação",
+              "timedOut": null,
+              "duration": 4433,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Verifica se existe skip link para o conteúdo principal\ncy.get('a[href=\"#main\"]').should('exist').and('have.class', 'skip-link').and('contain.text', 'Pular para o conteúdo principal');\n// Verifica se o skip link fica visível ao receber foco\ncy.get('a[href=\"#main\"]').focus().should('be.visible');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `a[href=\"#main\"]`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `a[href=\"#main\"]`, but never found it.\n    at Context.eval (webpack://pipelines-ci-cd/./cypress/e2e/exemplo/exemplo.cy.js:101:7)",
+                "diff": null
+              },
+              "uuid": "07262cf4-43a8-4b96-8ec9-152502c244c0",
+              "parentUUID": "0fddeabd-615f-4b6a-805c-58004508a82d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "acae7052-801f-47b3-a8d9-b83e546f0e12"
+          ],
+          "failures": [
+            "ad6eac7b-ac09-484a-b5c5-82da590fbe1b",
+            "ec56dce1-5eb4-43a9-953d-925de2413581",
+            "308421e9-d431-42aa-a6fc-bd3e08eeae23",
+            "a8fb3e38-c84a-44d4-80e4-7bac3b099e97",
+            "3aeb80de-5a4f-4a3a-ba8f-1500cc0cd1d2",
+            "935db6d0-3a35-476c-8f85-d56066b0c7fd",
+            "acdaff6f-db24-4dc0-95b7-5d50be8dd57a",
+            "07262cf4-43a8-4b96-8ec9-152502c244c0"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 25917,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mocha",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "pipelines-ci-cd",
+  "version": "1.0.0",
+  "description": "Exemplo de pipeline de CI/CD.",
+  "main": "index.js",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:verify": "cypress verify",
+    "test": "cypress run --spec 'cypress/e2e/exemplo/exemplo.cy.js'",
+    "test:a11y": "cypress run --spec 'cypress/e2e/exemplo/exemplo.cy.js'",
+    "test:a11y:chrome": "npm run test:a11y -- --browser chrome",
+    "test:a11y:firefox": "npm run test:a11y -- --browser firefox",
+    "test:report": "npm run test:a11y && npm run generate-report",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
+    "combine-reports": "mochawesome-merge cypress/reports/mocha/*.json > cypress/reports/mocha/output.json",
+    "generate-report": "marge cypress/reports/mocha/output.json -f report -o cypress/reports/html"
+  },
+  "keywords": ["cypress", "accessibility", "testing"],
+  "author": "Caio Andrian",
+  "license": "MIT",
+  "devDependencies": {
+    "axe-core": "^4.10.3",
+    "cypress": "^14.4.1",
+    "cypress-axe": "^1.6.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-cypress": "^2.15.1",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.3.0",
+    "mochawesome-report-generator": "^6.2.0"
+  }
+}
